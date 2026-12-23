@@ -2,6 +2,14 @@
 name = "quilt-rust-vibe"
 version = "0.1.0"
 edition = "2021"
+description = "Quilt cell-fabric runtime: 16 Q1.15 dials per cell, FNV-1a state hashing, BIND/LINK/EFFECT/VIEW/TICK opcodes. Deterministic, no_std-friendly."
+license = "MIT"
+authors = ["SuperInstance"]
+repository = "https://github.com/SuperInstance/quilt-rust-vibe"
+documentation = "https://docs.rs/quilt-rust-vibe"
+readme = "README.md"
+keywords = ["quilt", "cellular", "fabric", "runtime", "q15"]
+categories = ["simulation", "data-structures"]
 
 [lib]
 path = "src/lib.rs"

@@ -14,6 +14,32 @@
 //!
 //! The state hash is FNV-1a 64-bit over the canonical serialization
 //! (type(1) + id(8) + dials(32) + neighbors(8*N)).
+//!
+//! # Example
+//!
+//! ```
+//! use quilt_rust_vibe::{Fabric, state_hash, fabric_hash};
+//!
+//! let mut fabric = Fabric::new();
+//!
+//! // BIND two cells, LINK them, then EFFECT to propagate.
+//! fabric.bind(1, [100; 16]);
+//! fabric.bind(2, [0; 16]);
+//! fabric.link(1, 2);
+//! fabric.effect(1);                    // cell 1's dial[0]=100 → cell 2
+//! assert_eq!(fabric.view(2).unwrap()[0], 100);
+//!
+//! // TICK advances all dials, alternating direction.
+//! fabric.tick();                       // +1
+//! assert_eq!(fabric.view(1).unwrap()[0], 101);
+//!
+//! // State hashes are deterministic.
+//! let h1 = state_hash(&fabric.cells[&1]);
+//! let h2 = state_hash(&fabric.cells[&1]);
+//! assert_eq!(h1, h2);
+//! let fh = fabric_hash(&fabric);
+//! assert_ne!(fh, 0);
+//! ```
 
 #![deny(unsafe_code)]
 
