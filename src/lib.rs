@@ -106,8 +106,12 @@ impl Fabric {
             return;
         }
         // Ensure both cells exist with default dials.
-        self.cells.entry(a).or_insert_with(|| Cell::new(a, [0; DIALS]));
-        self.cells.entry(b).or_insert_with(|| Cell::new(b, [0; DIALS]));
+        self.cells
+            .entry(a)
+            .or_insert_with(|| Cell::new(a, [0; DIALS]));
+        self.cells
+            .entry(b)
+            .or_insert_with(|| Cell::new(b, [0; DIALS]));
         let ca = self.cells.get_mut(&a).unwrap();
         if !ca.neighbors.contains(&b) {
             ca.neighbors.push(b);
@@ -159,7 +163,11 @@ fn saturating_add_i16(a: i16, b: i16) -> i16 {
     match a.checked_add(b) {
         Some(v) => v,
         None => {
-            if b > 0 { i16::MAX } else { i16::MIN }
+            if b > 0 {
+                i16::MAX
+            } else {
+                i16::MIN
+            }
         }
     }
 }
